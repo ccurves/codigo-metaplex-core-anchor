@@ -1,0 +1,24 @@
+[package]
+name = "core_demo"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "core_demo"
+
+[features]
+no-entrypoint = []
+no-idl = []
+idl-build = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.31.1"         # fallback: "0.30.1" if needed
+anchor-spl = "0.31.1"          # fallback: "0.30.1"
+mpl-core = { version = "1", features = ["anchor"] }  # Rust crate for Core with Anchor helpers
+
+[dev-dependencies]
+solana-program-test = "2"
+solana-sdk = "2"
